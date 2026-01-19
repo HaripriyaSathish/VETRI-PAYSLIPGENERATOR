@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Payslip Generator</title>
+  <link rel="stylesheet" href="css/payslip.css">
+</head>
+<body>
+
+<header class="top-header">
+  <div>
+    <h1 class="brand">VETRI IT SYSTEMS</h1>
+    <p class="sub">-Employee Payslip-</p>
+  </div>
+  <div class="header-actions">
+    <span class="link" onclick="generatePayslip()" style="cursor: pointer;">Generate Payslip</span>
+    <button class="logout">Logout</button>
+  </div>
+</header>
+
+<h2 class="page-title">EMPLOYEE PAYSLIP GENERATOR</h2>
+
+<div class="card">
+
+  <div class="company">
+    <img src="images/VIS LOGO.png" class="logo">
+    <div class="company-text">
+      <h3>VETRI IT SYSTEMS PVT LTD.,</h3>
+      <p>Shanthi complex, Second floor,</p>
+      <p>Surandai, Tenkasi - 627 859</p>
+      <p>India</p>
+    </div>
+    <div class="month">
+      <p>Payslip for the Month</p>
+      <strong>OCTOBER 2025</strong>
+    </div>
+  </div>
+
+  <hr>
+
+  <h4 class="section-title">
+    Employee Pay Summary <span class="required">*</span>
+  </h4>
+
+  <div class="grid">
+    <div class="field"><label>Employee Name</label><input id="empName" placeholder="Yedidyah Cherub"></div>
+    <div class="field"><label>Paid Days</label><input id="paidDays" placeholder="26"></div>
+
+    <div class="field"><label>Employee ID</label><input id="empId" placeholder="1122334455"></div>
+    <div class="field"><label>Loss of Pay Days</label><input id="lossDays" placeholder="0"></div>
+
+    <div class="field"><label>Pay Period</label><input id="payPeriod" placeholder="Sep 1, 2025 - Sep 30, 2025"></div>
+    <div class="field"><label>Payment Date</label><input id="paymentDate" placeholder="Oct 15, 2025"></div>
+  </div>
+
+  <h4 class="section-title">
+    Income Details <span class="required">*</span>
+  </h4>
+
+  <div class="income-grid">
+    <div class="box">
+      <div class="box-head">
+        <span>Earnings</span><span>Amount</span>
+      </div>
+      <div class="row">
+        <span>Basic</span>
+        <input type="number" id="basic" placeholder="15000">
+      </div>
+      <div class="row">
+        <span>Incentive</span>
+        <input type="number" id="incentive" placeholder="1000">
+      </div>
+      <div class="total purple">
+        <span>Gross Earnings</span>
+        <span id="gross">₹ 0</span>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-head">
+        <span>Deduction</span><span>Amount</span>
+      </div>
+      <div class="row">
+        <span>Income Tax</span>
+        <input type="number" id="tax" placeholder="500">
+      </div>
+      <div class="total purple">
+        <span>Total Deduction</span>
+        <span id="deduction">₹ 0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="net">
+    <div>
+      <strong>TOTAL NET PAYABLE</strong>
+      <p>Gross Earnings - Total Deduction</p>
+    </div>
+    <div class="net-amount" id="net">₹ 0</div>
+  </div>
+
+  <p class="words">
+    Amount in words : <span id="amountWords">Indian Rupee Zero Only</span>
+  </p>
+    
+  <button type="button" class="generate" onclick="generatePayslip()">
+    Generate Payslip
+  </button>
+
+</div>
+
+<script src="js/payslip.js"></script>
+</body>
+</html>

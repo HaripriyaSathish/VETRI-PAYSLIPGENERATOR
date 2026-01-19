@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Payslip - View</title>
+  <link rel="stylesheet" href="css/payslip-view.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-left">
+    <h1 class="brand-title">VETRI IT SYSTEMS</h1>
+    <p class="brand-sub">-Employee Payslip-</p>
+  </div>
+  
+  <div class="header-right">
+    <button class="nav-btn" onclick="location.href='payslipgenerator.html'">Generate Payslip</button>
+    <button class="logout-btn" onclick="location.href='index.html'">Logout</button>
+  </div>
+</header>
+
+<h2 class="title">EMPLOYEE PAYSLIP</h2>
+
+<div class="actions">
+  <button onclick="window.print()">Print</button>
+  <button onclick="downloadPDF()">Download</button>
+</div>
+
+<div class="payslip-box" id="payslip">
+  
+  <div class="top-section">
+    <div class="company-brand">
+      <img src="images/VIS LOGO.png" class="pdf-logo" alt="Logo">
+      <div class="company-details">
+        <h3>VETRI IT SYSTEMS PVT LTD.,</h3>
+        <p>Shanthi complex, Second floor,<br>Surandai, Tenkasi - 627 859<br>India</p>
+      </div>
+    </div>
+
+    <div class="emp-statement">
+      <h4 class="statement-title">Employee Statement</h4>
+      <p><strong>Employee Name :</strong> <span id="vEmpName"></span></p>
+      <p><strong>Employee ID :</strong> <span id="vEmpId"></span></p>
+      <p><strong>Pay Period :</strong> <span id="vPayPeriod"></span></p>
+      <p><strong>Paid Days :</strong> <span id="vPaidDays"></span></p>
+      <p><strong>Loss of Pay Days :</strong> <span id="vLossDays"></span></p>
+      <p><strong>Payment Date :</strong> <span id="vPaymentDate"></span></p>
+    </div>
+  </div>
+
+  <div class="tables-grid">
+    <table class="data-table">
+      <thead><tr><th>Earnings</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Basic</td><td>₹ <span id="vBasic"></span></td></tr>
+        <tr><td>Incentive</td><td>₹ <span id="vIncentive"></span></td></tr>
+        <tr class="purple-row"><td>Gross Earnings</td><td>₹ <span id="vGross"></span></td></tr>
+      </tbody>
+    </table>
+
+    <table class="data-table">
+      <thead><tr><th>Deduction</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Income Tax</td><td>₹ <span id="vTax"></span></td></tr>
+        <tr class="purple-row"><td>Total Deduction</td><td>₹ <span id="vDeduction"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="net-summary-section">
+    <div class="net-display-box">
+      <div class="net-text">
+        <strong>TOTAL NET PAYABLE</strong>
+        <p>Gross Earnings - Total Deduction</p>
+      </div>
+      <div class="net-pill">₹ <span id="vNet"></span></div>
+    </div>
+    <p class="words-text">Amount in words : <span id="vWords"></span></p>
+  </div>
+
+  <div class="acknowledgement">
+    <h4 class="ack-header">ACKNOWLEDGED BY,</h4>
+    <div class="sig-container">
+      <div class="sig-box">
+        <div class="sig-line"></div>
+        <strong id="vSignName">Employee Name</strong>
+        <span>Employee, VETRI IT SYSTEMS PVT LTD.,</span>
+      </div>
+      <div class="sig-box">
+        <div class="sig-line"></div>
+        <strong>AUTHORISED NAME</strong>
+        <span>Managing Director, VETRI IT SYSTEMS PVT LTD.,</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/payslip-view.js"></script>
+</body>
+</html>
